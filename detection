@@ -1,0 +1,19 @@
+#!/bin/bash
+REPORT="danger_scan.txt"
+echo "scanning for dangerous command" > $REPORT
+echo "Scan Time: $(date)" >> $REPORT
+echo "" >> $REPORT
+
+echo "Scanning files.." >> $REPORT
+
+find /home /tmp -name "*.sh" 2>/dev/null | while read file; do
+    grep -n "rm -rf\|chmod 777\|eval\|wget.*sh" "$file" 2>/dev/null | while read line; do
+        echo "File: $file | Line: $line"
+    done
+done >> $REPORT
+
+echo "" >> $REPORT
+echo "output summury" >> $REPORT
+echo "Scan complete at: $(date)" >> $REPORT
+
+cat $REPORT
